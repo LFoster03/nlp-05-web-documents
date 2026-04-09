@@ -214,7 +214,10 @@ Additionally, I improved the validation stage by adding a check to identify unus
 
 After running the pipeline, the output CSV successfully included the new field and reflected the updated data source.
 
-
-- Identify the title, authors, and primary subject of your chosen paper
-- Describe one field that required cleaning or special handling
-- Explain how the abstract word count compares to the case example
+- Title: Mixtral of Experts
+- Authors:
+*Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, Gianna Lengyel, Guillaume Bour, Guillaume Lample, Lélio Renard Lavaud, Lucile Saulnier, Marie-Anne Lachaux, Pierre Stock, Sandeep Subramanian, Sophia Yang, Szymon Antoniak, Teven Le Scao, Théophile Gervet, Thibaut Lavril, Thomas Wang, Timothée Lacroix, William El Sayed*
+- Subject:
+*Machine Learning: Mixtral 8x7B which is a Sparse Mixture of Experts (SMoE) language model.*
+- I added a new derived field of average words per author and a check to identify unusually short abstracts.
+- Case Word Count = 177, Foster Word Count = 172
