@@ -238,3 +238,9 @@ New features were created to support analysis: author_count and avg_words_per_au
 |-------------------- |--------------|----------------------|
 | Agents of Chaos     | 38           | 4.66                 |
 | Mixtral of Experts  | 26           | 6.62                 |
+
+### Word Count Comparison
+
+![Word Count Comparison](docs/Word_Count_Comparison.png)
+
+This chart compares abstract word counts between two arXiv papers.
