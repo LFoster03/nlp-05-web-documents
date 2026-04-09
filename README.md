@@ -203,3 +203,18 @@ so later steps can run without errors or unexpected results.
 In this project, validation is implemented directly,
 so all checks are visible, repeatable, and easy to review as part
 of the pipeline.
+
+## Technical Modification
+
+I modified the EVTL pipeline by changing the input source to a different arXiv web page and updating the output file names to reflect the new dataset.
+
+I also enhanced the transform stage by adding a new derived field, average words per author, calculated using the abstract word count and number of authors. This provides additional analytical insight into the dataset.
+
+Additionally, I improved the validation stage by adding a check to identify unusually short abstracts, helping ensure data quality and improving observability.
+
+After running the pipeline, the output CSV successfully included the new field and reflected the updated data source.
+
+
+- Identify the title, authors, and primary subject of your chosen paper
+- Describe one field that required cleaning or special handling
+- Explain how the abstract word count compares to the case example
