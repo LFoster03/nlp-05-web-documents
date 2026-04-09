@@ -180,3 +180,481 @@
 2026-04-09 17:40:04 | INFO | CI | ========================
 2026-04-09 17:40:04 | INFO | CI | Pipeline executed successfully!
 2026-04-09 17:40:04 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | === RUN START ===
+2026-04-09 18:06:53 | INFO | CI | project=Module 5: EVTL PIPELINE - WEB DOCUMENTS (HTML)
+2026-04-09 18:06:53 | INFO | CI | repo_dir=nlp-05-web-documents
+2026-04-09 18:06:53 | INFO | CI | python=3.14.3
+2026-04-09 18:06:53 | INFO | CI | os=Windows 11
+2026-04-09 18:06:53 | INFO | CI | shell=powershell
+2026-04-09 18:06:53 | INFO | CI | cwd=.
+2026-04-09 18:06:53 | INFO | CI | github_actions=False
+2026-04-09 18:06:53 | INFO | CI | START PIPELINE
+2026-04-09 18:06:53 | INFO | CI | ROOT_PATH = .
+2026-04-09 18:06:53 | INFO | CI | DATA_PATH = data
+2026-04-09 18:06:53 | INFO | CI | RAW_PATH = data\raw
+2026-04-09 18:06:53 | INFO | CI | PROCESSED_PATH = data\processed
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 01: EXTRACT starting... 
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | EXTRACT: Fetching HTML from https://arxiv.org/abs/2401.04088
+2026-04-09 18:06:53 | INFO | CI | SOURCE URL = https://arxiv.org/abs/2401.04088
+2026-04-09 18:06:53 | INFO | CI | SINK PATH = data\raw\foster_mlraw.html
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 02: VALIDATE starting...
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | HTML STRUCTURE INSPECTION:
+2026-04-09 18:06:53 | INFO | CI | Top-level type: BeautifulSoup
+2026-04-09 18:06:53 | INFO | CI | Top-level elements: ['html']
+2026-04-09 18:06:53 | INFO | CI | VALIDATE: Title found: True
+2026-04-09 18:06:53 | INFO | CI | VALIDATE: Authors found: True
+2026-04-09 18:06:53 | INFO | CI | VALIDATE: Abstract found: True
+2026-04-09 18:06:53 | INFO | CI | VALIDATE: Subjects found: True
+2026-04-09 18:06:53 | INFO | CI | VALIDATE: Dateline found: True
+2026-04-09 18:06:53 | INFO | CI | VALIDATE: HTML structure is valid.
+2026-04-09 18:06:53 | INFO | CI | Sink: validated BeautifulSoup object
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 03: TRANSFORM starting...
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | Extracting metadata from HTML
+2026-04-09 18:06:53 | INFO | CI | We must manually inspect the HTML structure to identify the fields we want to extract.
+2026-04-09 18:06:53 | INFO | CI | For this arXiv page, we can extract:
+- Title from <h1 class='title'>
+- Authors from <div class='authors'>
+- Abstract from <blockquote class='abstract'>
+- Primary subject from <div class='subheader'>
+- Submission date from <div class='dateline'>
+- ArXiv ID from canonical link
+2026-04-09 18:06:53 | INFO | CI | Replace any missing content with `unknown` to ensure all are strings.
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 03a: Extract bibliographic fields (title, authors, abstract)
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | Extracted title: Mixtral of Experts
+2026-04-09 18:06:53 | INFO | CI | Extracted authors: Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, Gianna Lengyel, Guillaume Bour, Guillaume Lample, Lélio Renard Lavaud, Lucile Saulnier, Marie-Anne Lachaux, Pierre Stock, Sandeep Subramanian, Sophia Yang, Szymon Antoniak, Teven Le Scao, Théophile Gervet, Thibaut Lavril, Thomas Wang, Timothée Lacroix, William El Sayed
+2026-04-09 18:06:53 | INFO | CI | Extracted abstract: We introduce Mixtral 8x7B, a Sparse Mixture of Experts (SMoE) language model. Mixtral has the same a...
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 03b: Extract metadata field subjects from subheader
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | Extracted subjects: Computer Science > Machine Learning
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 03c: Extract metadata field date from dateline
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | Extracted submitted: [Submitted on 8 Jan 2024]
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 03d: Extract metadata field arxiv_id from canonical link
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | Extracted arxiv_id: 2401.04088
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 03e: Calculate derived fields
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | Calculated abstract word count: 172
+2026-04-09 18:06:53 | INFO | CI | Calculated author count: 26
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 03f: Build record and create DataFrame
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | Created DataFrame with 1 row and 9 columns
+2026-04-09 18:06:53 | INFO | CI | Columns: ['arxiv_id', 'title', 'authors', 'subjects', 'submitted', 'abstract', 'abstract_word_count', 'author_count', 'avg_words_per_author']
+2026-04-09 18:06:53 | INFO | CI | DataFrame Details
+2026-04-09 18:06:53 | INFO | CI |   Title: Mixtral of Experts
+2026-04-09 18:06:53 | INFO | CI |   Author count: 26
+2026-04-09 18:06:53 | INFO | CI |   Abstract word count: 172
+2026-04-09 18:06:53 | INFO | CI |   DataFrame preview:
+     arxiv_id               title  ... author_count avg_words_per_author
+0  2401.04088  Mixtral of Experts  ...           26             6.615385
+
+[1 rows x 9 columns]
+2026-04-09 18:06:53 | INFO | CI | Sink: Pandas DataFrame created
+2026-04-09 18:06:53 | INFO | CI | Transformation complete.
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 04: LOAD starting...
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | SINK PATH = data\processed\foster_mlprocessed.csv
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | STAGE 01: EXTRACT starting... 
+2026-04-09 18:06:53 | INFO | CI | ========================
+2026-04-09 18:06:53 | INFO | CI | EXTRACT: Fetching HTML from https://arxiv.org/abs/2602.20021
+2026-04-09 18:06:54 | INFO | CI | SOURCE URL = https://arxiv.org/abs/2602.20021
+2026-04-09 18:06:54 | INFO | CI | SINK PATH = data\raw\foster_mlraw.html
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 02: VALIDATE starting...
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | HTML STRUCTURE INSPECTION:
+2026-04-09 18:06:54 | INFO | CI | Top-level type: BeautifulSoup
+2026-04-09 18:06:54 | INFO | CI | Top-level elements: ['html']
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Title found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Authors found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Abstract found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Subjects found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Dateline found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: HTML structure is valid.
+2026-04-09 18:06:54 | INFO | CI | Sink: validated BeautifulSoup object
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03: TRANSFORM starting...
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracting metadata from HTML
+2026-04-09 18:06:54 | INFO | CI | We must manually inspect the HTML structure to identify the fields we want to extract.
+2026-04-09 18:06:54 | INFO | CI | For this arXiv page, we can extract:
+- Title from <h1 class='title'>
+- Authors from <div class='authors'>
+- Abstract from <blockquote class='abstract'>
+- Primary subject from <div class='subheader'>
+- Submission date from <div class='dateline'>
+- ArXiv ID from canonical link
+2026-04-09 18:06:54 | INFO | CI | Replace any missing content with `unknown` to ensure all are strings.
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03a: Extract bibliographic fields (title, authors, abstract)
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracted title: Agents of Chaos
+2026-04-09 18:06:54 | INFO | CI | Extracted authors: Natalie Shapira, Chris Wendler, Avery Yen, Gabriele Sarti, Koyena Pal, Olivia Floody, Adam Belfki, Alex Loftus, Aditya Ratan Jannali, Nikhil Prakash, Jasmine Cui, Giordano Rogers, Jannik Brinkmann, Can Rager, Amir Zur, Michael Ripa, Aruna Sankaranarayanan, David Atkinson, Rohit Gandikota, Jaden Fiotto-Kaufman, EunJeong Hwang, Hadas Orgad, P Sam Sahil, Negev Taglicht, Tomer Shabtay, Atai Ambus, Nitay Alon, Shiri Oron, Ayelet Gordon-Tapiero, Yotam Kaplan, Vered Shwartz, Tamar Rott Shaham, Christoph Riedl, Reuth Mirsky, Maarten Sap, David Manheim, Tomer Ullman, David Bau
+2026-04-09 18:06:54 | INFO | CI | Extracted abstract: We report an exploratory red-teaming study of autonomous language-model-powered agents deployed in a...
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03b: Extract metadata field subjects from subheader
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracted subjects: Computer Science > Artificial Intelligence
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03c: Extract metadata field date from dateline
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracted submitted: [Submitted on 23 Feb 2026]
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03d: Extract metadata field arxiv_id from canonical link
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracted arxiv_id: 2602.20021
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03e: Calculate derived fields
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Calculated abstract word count: 177
+2026-04-09 18:06:54 | INFO | CI | Calculated author count: 38
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03f: Build record and create DataFrame
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Created DataFrame with 1 row and 9 columns
+2026-04-09 18:06:54 | INFO | CI | Columns: ['arxiv_id', 'title', 'authors', 'subjects', 'submitted', 'abstract', 'abstract_word_count', 'author_count', 'avg_words_per_author']
+2026-04-09 18:06:54 | INFO | CI | DataFrame Details
+2026-04-09 18:06:54 | INFO | CI |   Title: Agents of Chaos
+2026-04-09 18:06:54 | INFO | CI |   Author count: 38
+2026-04-09 18:06:54 | INFO | CI |   Abstract word count: 177
+2026-04-09 18:06:54 | INFO | CI |   DataFrame preview:
+     arxiv_id            title  ... author_count avg_words_per_author
+0  2602.20021  Agents of Chaos  ...           38             4.657895
+
+[1 rows x 9 columns]
+2026-04-09 18:06:54 | INFO | CI | Sink: Pandas DataFrame created
+2026-04-09 18:06:54 | INFO | CI | Transformation complete.
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 01: EXTRACT starting... 
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | EXTRACT: Fetching HTML from https://arxiv.org/abs/2401.04088
+2026-04-09 18:06:54 | INFO | CI | SOURCE URL = https://arxiv.org/abs/2401.04088
+2026-04-09 18:06:54 | INFO | CI | SINK PATH = data\raw\foster_mlraw.html
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 02: VALIDATE starting...
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | HTML STRUCTURE INSPECTION:
+2026-04-09 18:06:54 | INFO | CI | Top-level type: BeautifulSoup
+2026-04-09 18:06:54 | INFO | CI | Top-level elements: ['html']
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Title found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Authors found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Abstract found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Subjects found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: Dateline found: True
+2026-04-09 18:06:54 | INFO | CI | VALIDATE: HTML structure is valid.
+2026-04-09 18:06:54 | INFO | CI | Sink: validated BeautifulSoup object
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03: TRANSFORM starting...
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracting metadata from HTML
+2026-04-09 18:06:54 | INFO | CI | We must manually inspect the HTML structure to identify the fields we want to extract.
+2026-04-09 18:06:54 | INFO | CI | For this arXiv page, we can extract:
+- Title from <h1 class='title'>
+- Authors from <div class='authors'>
+- Abstract from <blockquote class='abstract'>
+- Primary subject from <div class='subheader'>
+- Submission date from <div class='dateline'>
+- ArXiv ID from canonical link
+2026-04-09 18:06:54 | INFO | CI | Replace any missing content with `unknown` to ensure all are strings.
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03a: Extract bibliographic fields (title, authors, abstract)
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracted title: Mixtral of Experts
+2026-04-09 18:06:54 | INFO | CI | Extracted authors: Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, Gianna Lengyel, Guillaume Bour, Guillaume Lample, Lélio Renard Lavaud, Lucile Saulnier, Marie-Anne Lachaux, Pierre Stock, Sandeep Subramanian, Sophia Yang, Szymon Antoniak, Teven Le Scao, Théophile Gervet, Thibaut Lavril, Thomas Wang, Timothée Lacroix, William El Sayed
+2026-04-09 18:06:54 | INFO | CI | Extracted abstract: We introduce Mixtral 8x7B, a Sparse Mixture of Experts (SMoE) language model. Mixtral has the same a...
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03b: Extract metadata field subjects from subheader
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracted subjects: Computer Science > Machine Learning
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03c: Extract metadata field date from dateline
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracted submitted: [Submitted on 8 Jan 2024]
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03d: Extract metadata field arxiv_id from canonical link
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Extracted arxiv_id: 2401.04088
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03e: Calculate derived fields
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Calculated abstract word count: 172
+2026-04-09 18:06:54 | INFO | CI | Calculated author count: 26
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | STAGE 03f: Build record and create DataFrame
+2026-04-09 18:06:54 | INFO | CI | ========================
+2026-04-09 18:06:54 | INFO | CI | Created DataFrame with 1 row and 9 columns
+2026-04-09 18:06:54 | INFO | CI | Columns: ['arxiv_id', 'title', 'authors', 'subjects', 'submitted', 'abstract', 'abstract_word_count', 'author_count', 'avg_words_per_author']
+2026-04-09 18:06:54 | INFO | CI | DataFrame Details
+2026-04-09 18:06:54 | INFO | CI |   Title: Mixtral of Experts
+2026-04-09 18:06:54 | INFO | CI |   Author count: 26
+2026-04-09 18:06:54 | INFO | CI |   Abstract word count: 172
+2026-04-09 18:06:54 | INFO | CI |   DataFrame preview:
+     arxiv_id               title  ... author_count avg_words_per_author
+0  2401.04088  Mixtral of Experts  ...           26             6.615385
+
+[1 rows x 9 columns]
+2026-04-09 18:06:54 | INFO | CI | Sink: Pandas DataFrame created
+2026-04-09 18:06:54 | INFO | CI | Transformation complete.
+2026-04-09 18:06:54 | INFO | CI | Comparison dataset created:
+2026-04-09 18:06:54 | INFO | CI |      arxiv_id               title  ... author_count avg_words_per_author
+0  2602.20021     Agents of Chaos  ...           38             4.657895
+1  2401.04088  Mixtral of Experts  ...           26             6.615385
+
+[2 rows x 9 columns]
+2026-04-09 18:07:06 | INFO | CI | ========================
+2026-04-09 18:07:06 | INFO | CI | Pipeline executed successfully!
+2026-04-09 18:07:06 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | === RUN START ===
+2026-04-09 18:12:04 | INFO | CI | project=Module 5: EVTL PIPELINE - WEB DOCUMENTS (HTML)
+2026-04-09 18:12:04 | INFO | CI | repo_dir=nlp-05-web-documents
+2026-04-09 18:12:04 | INFO | CI | python=3.14.3
+2026-04-09 18:12:04 | INFO | CI | os=Windows 11
+2026-04-09 18:12:04 | INFO | CI | shell=powershell
+2026-04-09 18:12:04 | INFO | CI | cwd=.
+2026-04-09 18:12:04 | INFO | CI | github_actions=False
+2026-04-09 18:12:04 | INFO | CI | START PIPELINE
+2026-04-09 18:12:04 | INFO | CI | ROOT_PATH = .
+2026-04-09 18:12:04 | INFO | CI | DATA_PATH = data
+2026-04-09 18:12:04 | INFO | CI | RAW_PATH = data\raw
+2026-04-09 18:12:04 | INFO | CI | PROCESSED_PATH = data\processed
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 01: EXTRACT starting... 
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | EXTRACT: Fetching HTML from https://arxiv.org/abs/2401.04088
+2026-04-09 18:12:04 | INFO | CI | SOURCE URL = https://arxiv.org/abs/2401.04088
+2026-04-09 18:12:04 | INFO | CI | SINK PATH = data\raw\foster_mlraw.html
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 02: VALIDATE starting...
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | HTML STRUCTURE INSPECTION:
+2026-04-09 18:12:04 | INFO | CI | Top-level type: BeautifulSoup
+2026-04-09 18:12:04 | INFO | CI | Top-level elements: ['html']
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Title found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Authors found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Abstract found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Subjects found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Dateline found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: HTML structure is valid.
+2026-04-09 18:12:04 | INFO | CI | Sink: validated BeautifulSoup object
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03: TRANSFORM starting...
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracting metadata from HTML
+2026-04-09 18:12:04 | INFO | CI | We must manually inspect the HTML structure to identify the fields we want to extract.
+2026-04-09 18:12:04 | INFO | CI | For this arXiv page, we can extract:
+- Title from <h1 class='title'>
+- Authors from <div class='authors'>
+- Abstract from <blockquote class='abstract'>
+- Primary subject from <div class='subheader'>
+- Submission date from <div class='dateline'>
+- ArXiv ID from canonical link
+2026-04-09 18:12:04 | INFO | CI | Replace any missing content with `unknown` to ensure all are strings.
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03a: Extract bibliographic fields (title, authors, abstract)
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracted title: Mixtral of Experts
+2026-04-09 18:12:04 | INFO | CI | Extracted authors: Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, Gianna Lengyel, Guillaume Bour, Guillaume Lample, Lélio Renard Lavaud, Lucile Saulnier, Marie-Anne Lachaux, Pierre Stock, Sandeep Subramanian, Sophia Yang, Szymon Antoniak, Teven Le Scao, Théophile Gervet, Thibaut Lavril, Thomas Wang, Timothée Lacroix, William El Sayed
+2026-04-09 18:12:04 | INFO | CI | Extracted abstract: We introduce Mixtral 8x7B, a Sparse Mixture of Experts (SMoE) language model. Mixtral has the same a...
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03b: Extract metadata field subjects from subheader
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracted subjects: Computer Science > Machine Learning
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03c: Extract metadata field date from dateline
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracted submitted: [Submitted on 8 Jan 2024]
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03d: Extract metadata field arxiv_id from canonical link
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracted arxiv_id: 2401.04088
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03e: Calculate derived fields
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Calculated abstract word count: 172
+2026-04-09 18:12:04 | INFO | CI | Calculated author count: 26
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03f: Build record and create DataFrame
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Created DataFrame with 1 row and 9 columns
+2026-04-09 18:12:04 | INFO | CI | Columns: ['arxiv_id', 'title', 'authors', 'subjects', 'submitted', 'abstract', 'abstract_word_count', 'author_count', 'avg_words_per_author']
+2026-04-09 18:12:04 | INFO | CI | DataFrame Details
+2026-04-09 18:12:04 | INFO | CI |   Title: Mixtral of Experts
+2026-04-09 18:12:04 | INFO | CI |   Author count: 26
+2026-04-09 18:12:04 | INFO | CI |   Abstract word count: 172
+2026-04-09 18:12:04 | INFO | CI |   DataFrame preview:
+     arxiv_id               title  ... author_count avg_words_per_author
+0  2401.04088  Mixtral of Experts  ...           26             6.615385
+
+[1 rows x 9 columns]
+2026-04-09 18:12:04 | INFO | CI | Sink: Pandas DataFrame created
+2026-04-09 18:12:04 | INFO | CI | Transformation complete.
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 04: LOAD starting...
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | SINK PATH = data\processed\foster_mlprocessed.csv
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 01: EXTRACT starting... 
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | EXTRACT: Fetching HTML from https://arxiv.org/abs/2602.20021
+2026-04-09 18:12:04 | INFO | CI | SOURCE URL = https://arxiv.org/abs/2602.20021
+2026-04-09 18:12:04 | INFO | CI | SINK PATH = data\raw\foster_mlraw.html
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 02: VALIDATE starting...
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | HTML STRUCTURE INSPECTION:
+2026-04-09 18:12:04 | INFO | CI | Top-level type: BeautifulSoup
+2026-04-09 18:12:04 | INFO | CI | Top-level elements: ['html']
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Title found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Authors found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Abstract found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Subjects found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: Dateline found: True
+2026-04-09 18:12:04 | INFO | CI | VALIDATE: HTML structure is valid.
+2026-04-09 18:12:04 | INFO | CI | Sink: validated BeautifulSoup object
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03: TRANSFORM starting...
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracting metadata from HTML
+2026-04-09 18:12:04 | INFO | CI | We must manually inspect the HTML structure to identify the fields we want to extract.
+2026-04-09 18:12:04 | INFO | CI | For this arXiv page, we can extract:
+- Title from <h1 class='title'>
+- Authors from <div class='authors'>
+- Abstract from <blockquote class='abstract'>
+- Primary subject from <div class='subheader'>
+- Submission date from <div class='dateline'>
+- ArXiv ID from canonical link
+2026-04-09 18:12:04 | INFO | CI | Replace any missing content with `unknown` to ensure all are strings.
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03a: Extract bibliographic fields (title, authors, abstract)
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracted title: Agents of Chaos
+2026-04-09 18:12:04 | INFO | CI | Extracted authors: Natalie Shapira, Chris Wendler, Avery Yen, Gabriele Sarti, Koyena Pal, Olivia Floody, Adam Belfki, Alex Loftus, Aditya Ratan Jannali, Nikhil Prakash, Jasmine Cui, Giordano Rogers, Jannik Brinkmann, Can Rager, Amir Zur, Michael Ripa, Aruna Sankaranarayanan, David Atkinson, Rohit Gandikota, Jaden Fiotto-Kaufman, EunJeong Hwang, Hadas Orgad, P Sam Sahil, Negev Taglicht, Tomer Shabtay, Atai Ambus, Nitay Alon, Shiri Oron, Ayelet Gordon-Tapiero, Yotam Kaplan, Vered Shwartz, Tamar Rott Shaham, Christoph Riedl, Reuth Mirsky, Maarten Sap, David Manheim, Tomer Ullman, David Bau
+2026-04-09 18:12:04 | INFO | CI | Extracted abstract: We report an exploratory red-teaming study of autonomous language-model-powered agents deployed in a...
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03b: Extract metadata field subjects from subheader
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracted subjects: Computer Science > Artificial Intelligence
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03c: Extract metadata field date from dateline
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracted submitted: [Submitted on 23 Feb 2026]
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03d: Extract metadata field arxiv_id from canonical link
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Extracted arxiv_id: 2602.20021
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03e: Calculate derived fields
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Calculated abstract word count: 177
+2026-04-09 18:12:04 | INFO | CI | Calculated author count: 38
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 03f: Build record and create DataFrame
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | Created DataFrame with 1 row and 9 columns
+2026-04-09 18:12:04 | INFO | CI | Columns: ['arxiv_id', 'title', 'authors', 'subjects', 'submitted', 'abstract', 'abstract_word_count', 'author_count', 'avg_words_per_author']
+2026-04-09 18:12:04 | INFO | CI | DataFrame Details
+2026-04-09 18:12:04 | INFO | CI |   Title: Agents of Chaos
+2026-04-09 18:12:04 | INFO | CI |   Author count: 38
+2026-04-09 18:12:04 | INFO | CI |   Abstract word count: 177
+2026-04-09 18:12:04 | INFO | CI |   DataFrame preview:
+     arxiv_id            title  ... author_count avg_words_per_author
+0  2602.20021  Agents of Chaos  ...           38             4.657895
+
+[1 rows x 9 columns]
+2026-04-09 18:12:04 | INFO | CI | Sink: Pandas DataFrame created
+2026-04-09 18:12:04 | INFO | CI | Transformation complete.
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | STAGE 01: EXTRACT starting... 
+2026-04-09 18:12:04 | INFO | CI | ========================
+2026-04-09 18:12:04 | INFO | CI | EXTRACT: Fetching HTML from https://arxiv.org/abs/2401.04088
+2026-04-09 18:12:05 | INFO | CI | SOURCE URL = https://arxiv.org/abs/2401.04088
+2026-04-09 18:12:05 | INFO | CI | SINK PATH = data\raw\foster_mlraw.html
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | STAGE 02: VALIDATE starting...
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | HTML STRUCTURE INSPECTION:
+2026-04-09 18:12:05 | INFO | CI | Top-level type: BeautifulSoup
+2026-04-09 18:12:05 | INFO | CI | Top-level elements: ['html']
+2026-04-09 18:12:05 | INFO | CI | VALIDATE: Title found: True
+2026-04-09 18:12:05 | INFO | CI | VALIDATE: Authors found: True
+2026-04-09 18:12:05 | INFO | CI | VALIDATE: Abstract found: True
+2026-04-09 18:12:05 | INFO | CI | VALIDATE: Subjects found: True
+2026-04-09 18:12:05 | INFO | CI | VALIDATE: Dateline found: True
+2026-04-09 18:12:05 | INFO | CI | VALIDATE: HTML structure is valid.
+2026-04-09 18:12:05 | INFO | CI | Sink: validated BeautifulSoup object
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | STAGE 03: TRANSFORM starting...
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | Extracting metadata from HTML
+2026-04-09 18:12:05 | INFO | CI | We must manually inspect the HTML structure to identify the fields we want to extract.
+2026-04-09 18:12:05 | INFO | CI | For this arXiv page, we can extract:
+- Title from <h1 class='title'>
+- Authors from <div class='authors'>
+- Abstract from <blockquote class='abstract'>
+- Primary subject from <div class='subheader'>
+- Submission date from <div class='dateline'>
+- ArXiv ID from canonical link
+2026-04-09 18:12:05 | INFO | CI | Replace any missing content with `unknown` to ensure all are strings.
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | STAGE 03a: Extract bibliographic fields (title, authors, abstract)
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | Extracted title: Mixtral of Experts
+2026-04-09 18:12:05 | INFO | CI | Extracted authors: Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, Gianna Lengyel, Guillaume Bour, Guillaume Lample, Lélio Renard Lavaud, Lucile Saulnier, Marie-Anne Lachaux, Pierre Stock, Sandeep Subramanian, Sophia Yang, Szymon Antoniak, Teven Le Scao, Théophile Gervet, Thibaut Lavril, Thomas Wang, Timothée Lacroix, William El Sayed
+2026-04-09 18:12:05 | INFO | CI | Extracted abstract: We introduce Mixtral 8x7B, a Sparse Mixture of Experts (SMoE) language model. Mixtral has the same a...
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | STAGE 03b: Extract metadata field subjects from subheader
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | Extracted subjects: Computer Science > Machine Learning
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | STAGE 03c: Extract metadata field date from dateline
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | Extracted submitted: [Submitted on 8 Jan 2024]
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | STAGE 03d: Extract metadata field arxiv_id from canonical link
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | Extracted arxiv_id: 2401.04088
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | STAGE 03e: Calculate derived fields
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | Calculated abstract word count: 172
+2026-04-09 18:12:05 | INFO | CI | Calculated author count: 26
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | STAGE 03f: Build record and create DataFrame
+2026-04-09 18:12:05 | INFO | CI | ========================
+2026-04-09 18:12:05 | INFO | CI | Created DataFrame with 1 row and 9 columns
+2026-04-09 18:12:05 | INFO | CI | Columns: ['arxiv_id', 'title', 'authors', 'subjects', 'submitted', 'abstract', 'abstract_word_count', 'author_count', 'avg_words_per_author']
+2026-04-09 18:12:05 | INFO | CI | DataFrame Details
+2026-04-09 18:12:05 | INFO | CI |   Title: Mixtral of Experts
+2026-04-09 18:12:05 | INFO | CI |   Author count: 26
+2026-04-09 18:12:05 | INFO | CI |   Abstract word count: 172
+2026-04-09 18:12:05 | INFO | CI |   DataFrame preview:
+     arxiv_id               title  ... author_count avg_words_per_author
+0  2401.04088  Mixtral of Experts  ...           26             6.615385
+
+[1 rows x 9 columns]
+2026-04-09 18:12:05 | INFO | CI | Sink: Pandas DataFrame created
+2026-04-09 18:12:05 | INFO | CI | Transformation complete.
+2026-04-09 18:12:05 | INFO | CI | Comparison dataset created:
+2026-04-09 18:12:05 | INFO | CI |      arxiv_id               title  ... author_count avg_words_per_author
+0  2602.20021     Agents of Chaos  ...           38             4.657895
+1  2401.04088  Mixtral of Experts  ...           26             6.615385
+
+[2 rows x 9 columns]
+2026-04-09 18:12:33 | INFO | CI | ========================
+2026-04-09 18:12:33 | INFO | CI | Pipeline executed successfully!
+2026-04-09 18:12:33 | INFO | CI | ========================

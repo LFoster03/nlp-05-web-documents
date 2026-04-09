@@ -43,11 +43,15 @@ Run from root project folder with:
 import logging
 
 from datafun_toolkit.logger import get_logger, log_header, log_path
+import matplotlib.pyplot as plt  # ✅ ADD FOR VISUALIZATION
+import pandas as pd
 
 from nlp.config_foster import (
     DATA_PATH,
     HTTP_REQUEST_HEADERS,
     PAGE_URL,
+    PAGE_URL_1,
+    PAGE_URL_2,
     PROCESSED_CSV_PATH,
     PROCESSED_PATH,
     RAW_HTML_PATH,
@@ -67,7 +71,35 @@ LOG: logging.Logger = get_logger("CI", level="DEBUG")
 
 
 # ============================================================
-# Section 3. Define Main Pipeline Function
+# Reusable pipeline function
+# ============================================================
+
+
+def run_pipeline(url):
+    """Runs full EVTL pipeline for a single URL."""
+
+    html_content = run_extract(
+        source_url=url,
+        http_request_headers=HTTP_REQUEST_HEADERS,
+        raw_html_path=RAW_HTML_PATH,
+        LOG=LOG,
+    )
+
+    validated_soup = run_validate(
+        html_content=html_content,
+        LOG=LOG,
+    )
+
+    df = run_transform(
+        soup=validated_soup,
+        LOG=LOG,
+    )
+
+    return df
+
+
+# ============================================================
+# Section 3. Main Pipeline
 # ============================================================
 
 
@@ -83,7 +115,10 @@ def main() -> None:
     log_path(LOG, "RAW_PATH", RAW_PATH)
     log_path(LOG, "PROCESSED_PATH", PROCESSED_PATH)
 
-    # EXTRACT
+    # ========================================================
+    # ORIGINAL SINGLE PIPELINE RUN
+    # ========================================================
+
     html_content = run_extract(
         source_url=PAGE_URL,
         http_request_headers=HTTP_REQUEST_HEADERS,
@@ -91,24 +126,48 @@ def main() -> None:
         LOG=LOG,
     )
 
-    # VALIDATE
     validated_soup = run_validate(
         html_content=html_content,
         LOG=LOG,
     )
 
-    # TRANSFORM
     df = run_transform(
         soup=validated_soup,
         LOG=LOG,
     )
 
-    # LOAD
     run_load(
         df=df,
         processed_csv_path=PROCESSED_CSV_PATH,
         LOG=LOG,
     )
+
+    # ========================================================
+    # NEW: COMPARISON PIPELINE
+    # ========================================================
+
+    df1 = run_pipeline(PAGE_URL_1)
+    df2 = run_pipeline(PAGE_URL_2)
+
+    comparison_df = pd.concat([df1, df2], ignore_index=True)
+
+    LOG.info("Comparison dataset created:")
+    LOG.info(comparison_df)
+
+    # ========================================================
+    # VISUALIZATION (THIS IS YOUR UPGRADE)
+    # ========================================================
+
+    plt.figure()
+
+    plt.bar(comparison_df["title"], comparison_df["abstract_word_count"])
+
+    plt.title("Abstract Word Count Comparison")
+    plt.xticks(rotation=45, ha="right")
+    plt.ylabel("Word Count")
+
+    plt.tight_layout()
+    plt.show()
 
     LOG.info("========================")
     LOG.info("Pipeline executed successfully!")
@@ -116,7 +175,7 @@ def main() -> None:
 
 
 # ============================================================
-# Section 4. Run Main Function when This File is Executed
+# Run Main
 # ============================================================
 
 if __name__ == "__main__":

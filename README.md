@@ -221,3 +221,20 @@ After running the pipeline, the output CSV successfully included the new field a
 *Machine Learning: Mixtral 8x7B which is a Sparse Mixture of Experts (SMoE) language model.*
 - I added a new derived field of average words per author and a check to identify unusually short abstracts.
 - Case Word Count = 177, Foster Word Count = 172
+
+## Apply
+A second pipeline run was added to compare two arXiv papers: Agents of Chaos (2602.20021) and Mixtral of Experts (2401.04088).
+
+The results were combined using:
+```
+pd.concat([df1, df2], ignore_index=True)
+```
+**Insights**
+New features were created to support analysis: author_count and avg_words_per_author.
+**Key observation**
+“Mixtral of Experts” has fewer authors but a higher average word contribution per author compared to “Agents of Chaos.”
+
+| Paper               | author_count | avg_words_per_author |
+|-------------------- |--------------|----------------------|
+| Agents of Chaos     | 38           | 4.66                 |
+| Mixtral of Experts  | 26           | 6.62                 |

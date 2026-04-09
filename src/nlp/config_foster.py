@@ -53,3 +53,10 @@ PROCESSED_PATH: Path = DATA_PATH / "processed"
 
 RAW_HTML_PATH: Path = RAW_PATH / "foster_mlraw.html"
 PROCESSED_CSV_PATH: Path = PROCESSED_PATH / "foster_mlprocessed.csv"
+
+# ============================================================
+# NEW URLs FOR TESTING
+# ============================================================
+
+PAGE_URL_1 = "https://arxiv.org/abs/2602.20021"
+PAGE_URL_2 = "https://arxiv.org/abs/2401.04088"
